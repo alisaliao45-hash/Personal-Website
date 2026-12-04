@@ -6,8 +6,16 @@
     <title>Media Classifier | Alisa Liao</title>
     <link rel="canonical" href="https://alisaliao.com/media_classifier.html">
     <link rel="stylesheet" href="styles.css">
+    <script>try{if(sessionStorage.getItem("seenLoader"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true">
+        <svg class="loader-scribble" viewBox="0 0 60 60" width="56" height="56">
+            <defs><clipPath id="loader-clip"><circle cx="30" cy="30" r="27"/></clipPath></defs>
+            <g clip-path="url(#loader-clip)"><rect class="loader-fill" x="0" y="0" width="60" height="60"/></g>
+            <circle class="loader-outline" cx="30" cy="30" r="27" pathLength="1" transform="rotate(-90 30 30)"/>
+        </svg>
+    </div>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">

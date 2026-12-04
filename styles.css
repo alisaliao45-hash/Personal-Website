@@ -8,6 +8,7 @@ html {
     background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), url('Texturelabs_Paper_237XL.jpg');
     background-repeat: repeat;
     background-size: 500px 500px;
+    background-attachment: fixed;
     background-color: #fff;
     min-height: 100vh;
     overflow-x: hidden;
@@ -61,7 +62,14 @@ a {
 
 /* Navigation */
 .navbar {
-    background-color: transparent;
+    /* Same paper texture as the page, pinned to the viewport like the page's,
+       so the bar is solid but blends in seamlessly. */
+    background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), url('Texturelabs_Paper_237XL.jpg');
+    background-repeat: repeat;
+    background-size: 500px 500px;
+    background-attachment: fixed;
+    background-color: #fff;
+    border-bottom: 1px solid #e0ded9;
     padding: 2rem 3rem;
     position: sticky;
     top: 0;
@@ -133,7 +141,7 @@ a {
     margin: 0 auto;
     padding: 1rem 5rem;
     position: relative;
-    min-height: 750px;
+    min-height: 650px;
     /* No overflow clipping here anymore - the .ink-drag-layer below handles
        that, with generous headroom above so the hand/ink can move freely,
        including over the navbar, while still cutting off at the bottom. */
@@ -174,7 +182,7 @@ a {
 
 .hero-illustration {
     position: absolute;
-    right: 15%;
+    right: 8%;
     top: 0;
     width: 40%;
     height: 550px;
@@ -183,7 +191,7 @@ a {
 }
 
 .gibbon {
-    height: 750px;
+    height: 640px;
 }
 
 /* Wraps the ink canvas and draggable hand. Extends well above the hero's
@@ -198,7 +206,7 @@ a {
     left: -300px;
     width: calc(100% + 600px);
     overflow: hidden;
-    z-index: 150; /* above the navbar (100) so the hand can be dragged on top of it */
+    z-index: 50; /* below the navbar (100) so the solid bar hides the hand and ink when scrolling */
     pointer-events: none; /* let clicks pass through to the nav/hero beneath, except on the hand itself */
 }
 
@@ -210,6 +218,8 @@ a {
     user-select: none;
     touch-action: none;
     pointer-events: auto;
+    rotate: -20deg;   /* negative tilts counter-clockwise, positive clockwise */
+
 }
 
 .ink-canvas {
@@ -2190,4 +2200,74 @@ a {
 .research-sources .research-subtitle,
 .design-group-title {
     text-transform: uppercase;
+}
+
+/* Home: hand grows slightly on hover so it reads as interactive */
+.hand-gibbon { transform-origin: 70% 60%; }
+.hand-gibbon { transition: scale 0.25s ease; }
+.hand-gibbon:hover, .hand-gibbon.is-dragging { scale: 1.05; }
+
+/* Home: small grey arrow at the bottom of the hero hinting to scroll */
+.scroll-cue {
+    position: absolute;
+    bottom: -1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #9a9a9a;
+    z-index: 10;
+    line-height: 0;
+    animation: scroll-bob 2s ease-in-out infinite;
+}
+.scroll-cue:hover { color: #666; }
+@keyframes scroll-bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-cue { animation: none; }
+    .hand-gibbon { transition: none; }
+}
+
+html { scroll-behavior: smooth; }
+
+.featured-work .project-subtitle { color: #000; }
+
+/* Page loader: a clean blue circle (matching the cursor) draws itself,
+   then fills up from the bottom. Shown once per browser session (see script.js). */
+.page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), url('Texturelabs_Paper_237XL.jpg');
+    background-size: 500px 500px;
+    background-attachment: fixed;
+    background-color: #fff;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    /* Safety net: disappears on its own even if the script never runs */
+    animation: loader-failsafe 0s linear 6s forwards;
+}
+.page-loader.is-done { opacity: 0; visibility: hidden; }
+.no-loader .page-loader { display: none; }
+.loader-outline {
+    fill: none;
+    stroke: #7387B7;
+    stroke-width: 2.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: loader-draw 0.6s ease-in-out forwards;
+}
+/* The fill rises from the bottom of the circle like it's filling up */
+.loader-fill {
+    fill: #7387B7;
+    transform: translateY(60px);
+    animation: loader-rise 0.8s ease-in-out 0.5s forwards;
+}
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+@keyframes loader-rise { to { transform: translateY(0); } }
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+    .loader-outline, .loader-fill { animation: none; stroke-dashoffset: 0; transform: none; }
 }

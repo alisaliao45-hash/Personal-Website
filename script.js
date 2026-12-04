@@ -1,3 +1,23 @@
+// Page loader: fade out once the page has loaded and the scribble has
+// had time to finish drawing. Only shown on the first page of a visit.
+(() => {
+    const loader = document.querySelector('.page-loader');
+    if (!loader) return;
+    if (document.documentElement.classList.contains('no-loader')) { loader.remove(); return; }
+    const start = performance.now();
+    const MIN_SHOW = 1700; // ms: long enough for the circle to fill in
+    const finish = () => {
+        const wait = Math.max(0, MIN_SHOW - (performance.now() - start));
+        setTimeout(() => {
+            loader.classList.add('is-done');
+            try { sessionStorage.setItem('seenLoader', '1'); } catch (e) {}
+            setTimeout(() => loader.remove(), 600);
+        }, wait);
+    };
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', finish);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     const handGibbon = document.querySelector('.hand-gibbon');
     const hero = document.querySelector('.hero');
@@ -18,8 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Where the hand starts by default, as a fraction of the hero's own
     // box (this used to live in CSS as `top: 28%; left: 18%;` on the hand
     // itself, back when it was positioned directly within the hero).
-    const INITIAL_LEFT_FRACTION = 0.18;
-    const INITIAL_TOP_FRACTION = 0.28;
+    const INITIAL_LEFT_FRACTION = 0.27;
+    const INITIAL_TOP_FRACTION = 0.29;
 
     // --- Pen tip calibration ---
     // These are fractions of the image's own width/height (0 to 1),
@@ -42,10 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function captureHandFraction() {
         const gibbonRect = gibbonImg.getBoundingClientRect();
-        const handRect = handGibbon.getBoundingClientRect();
+        const layerRect = dragLayer.getBoundingClientRect();
         if (!gibbonRect.width || !gibbonRect.height) return;
-        handFracX = (handRect.left - gibbonRect.left) / gibbonRect.width;
-        handFracY = (handRect.top - gibbonRect.top) / gibbonRect.height;
+        // Use the hand's own (un-rotated, un-scaled) left/top rather than its
+        // bounding box, which grows when the hand is rotated or scaled.
+        handFracX = (layerRect.left + handGibbon.offsetLeft - gibbonRect.left) / gibbonRect.width;
+        handFracY = (layerRect.top + handGibbon.offsetTop - gibbonRect.top) / gibbonRect.height;
     }
 
     function applyHandFraction() {
@@ -105,12 +127,30 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(() => requestAnimationFrame(initHandPosition));
     });
 
+    // Finds the nib in the drag layer's coordinates, taking the hand's CSS
+    // `rotate`, `scale` and `transform-origin` into account, so the ink
+    // still comes out of the pen when the hand is tilted or grows on hover.
     function getPenPosition() {
-        const layerRect = dragLayer.getBoundingClientRect();
-        const imgRect = handGibbon.getBoundingClientRect();
-        const penX = (imgRect.left - layerRect.left) + imgRect.width * PEN_TIP_X_FRACTION;
-        const penY = (imgRect.top - layerRect.top) + imgRect.height * PEN_TIP_Y_FRACTION;
-        return { penX, penY };
+        const w = handGibbon.offsetWidth;
+        const h = handGibbon.offsetHeight;
+        const left = handGibbon.offsetLeft;
+        const top = handGibbon.offsetTop;
+        const cs = getComputedStyle(handGibbon);
+
+        const angle = cs.rotate && cs.rotate !== 'none' ? parseFloat(cs.rotate) * Math.PI / 180 : 0;
+        const scale = cs.scale && cs.scale !== 'none' ? parseFloat(cs.scale) : 1;
+        const origin = cs.transformOrigin.split(' ').map(parseFloat);
+        const ox = left + (isNaN(origin[0]) ? w / 2 : origin[0]);
+        const oy = top + (isNaN(origin[1]) ? h / 2 : origin[1]);
+
+        const dx = (left + w * PEN_TIP_X_FRACTION - ox) * scale;
+        const dy = (top + h * PEN_TIP_Y_FRACTION - oy) * scale;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        return {
+            penX: ox + dx * cos - dy * sin,
+            penY: oy + dx * sin + dy * cos,
+        };
     }
 
     function drawInkSegment(x1, y1, x2, y2) {
@@ -125,10 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const startDrag = (clientX, clientY) => {
-        isDragging = true;
-        const rect = handGibbon.getBoundingClientRect();
-        offsetX = clientX - rect.left;
-        offsetY = clientY - rect.top;
+        isDragging = true; handGibbon.classList.add("is-dragging");
+        const layerRect = dragLayer.getBoundingClientRect();
+        offsetX = clientX - (layerRect.left + handGibbon.offsetLeft);
+        offsetY = clientY - (layerRect.top + handGibbon.offsetTop);
 
         const { penX, penY } = getPenPosition();
         lastPenX = penX;
@@ -157,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const endDrag = () => {
-        isDragging = false;
+        isDragging = false; handGibbon.classList.remove("is-dragging");
         lastPenX = null;
         lastPenY = null;
         captureHandFraction();

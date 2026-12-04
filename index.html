@@ -14,8 +14,16 @@
      "about":{"@type":"Person","name":"Alisa Liao","url":"https://alisaliao.com/"}}
     </script>
     <link rel="stylesheet" href="styles.css">
+    <script>try{if(sessionStorage.getItem("seenLoader"))document.documentElement.classList.add("no-loader")}catch(e){}</script>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true">
+        <svg class="loader-scribble" viewBox="0 0 60 60" width="56" height="56">
+            <defs><clipPath id="loader-clip"><circle cx="30" cy="30" r="27"/></clipPath></defs>
+            <g clip-path="url(#loader-clip)"><rect class="loader-fill" x="0" y="0" width="60" height="60"/></g>
+            <circle class="loader-outline" cx="30" cy="30" r="27" pathLength="1" transform="rotate(-90 30 30)"/>
+        </svg>
+    </div>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
@@ -35,6 +43,9 @@
             <p class="hero-subtitle">DESIGN · RESEARCH · ART</p>
         </div>
         <p class="hero-quote">"EVERYTHING YOU CAN IMAGINE IS REAL" -PABLO PICASSO</p>
+        <a href="#featured-work" class="scroll-cue" aria-label="Scroll to featured work">
+            <svg viewBox="0 0 24 14" width="26" height="15" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <div class="hero-illustration">
             <img src="gibbon.png" alt="Gibbon Illustration" class="gibbon">
         </div>
@@ -45,7 +56,7 @@
     </section>
 
     <!-- Featured Work Section -->
-    <section class="featured-work">
+    <section class="featured-work" id="featured-work">
         <h2 class="project-subtitle">FEATURED WORK</h2>
         <img src="nav_underline.svg" alt="" class="featured-divider">
         <img src="star_decoration.svg" alt="" class="featured-star">
