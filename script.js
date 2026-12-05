@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // or the draggable hand illustrations (see the .custom-cursor rules in
 // styles.css).
 document.addEventListener('DOMContentLoaded', () => {
-    const HOVER_SELECTOR = 'a, .hand-gibbon, .me-hand';
+    const HOVER_SELECTOR = 'a, button, [role="button"], label, summary, select, video, .hand-gibbon, .me-hand';
 
     const cursor = document.createElement('div');
     cursor.className = 'custom-cursor';
@@ -258,8 +258,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rafId === null) {
             rafId = requestAnimationFrame(applyCursorPosition);
         }
-        const hoverTarget = e.target.closest && e.target.closest(HOVER_SELECTOR);
+        updateHover(e.target);
+    });
+
+    function updateHover(target) {
+        const hoverTarget = target && target.closest && target.closest(HOVER_SELECTOR);
         cursor.classList.toggle('is-hover', !!hoverTarget);
+    }
+
+    // Scrolling moves the page under a still mouse without firing mousemove,
+    // so re-check what's under the pointer, or the ring keeps a stale state.
+    window.addEventListener('scroll', () => {
+        if (!cursor.classList.contains('is-visible')) return;
+        updateHover(document.elementFromPoint(pendingX, pendingY));
+    }, { passive: true });
+
+    // Coming back with the browser's Back button restores the page as it was
+    // when a link was clicked, so the ring would still be in its filled state.
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) cursor.classList.remove('is-hover');
     });
 
     document.addEventListener('mouseleave', () => {
