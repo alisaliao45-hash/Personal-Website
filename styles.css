@@ -361,16 +361,18 @@ html, html *, html *::before, html *::after {
 
 .work-grid {
     position: relative;
-    width: 860px;
-    height: 560px;
-    margin: 4rem auto;
-    margin-bottom: -2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3.5rem 3rem;
+    margin: 4rem auto 2rem;
 }
 
 .work-item {
-    position: absolute;
-    width: 340px;
-    height: 430px;
+    position: relative;
+    flex: none;
+    width: 320px;
+    height: 410px;
 }
 
 .work-card {
@@ -435,25 +437,15 @@ html, html *, html *::before, html *::after {
     color: #999;
 }
 
-.item-1 {
-    top: 0;
-    left: -50px;
-    transform: rotate(-7deg);
-    z-index: 1;
-}
-
-.item-2 {
-    top: 190px;
-    left: 200px;
-    transform: rotate(5deg);
-    z-index: 2;
-}
-
-.item-3 {
-    top: 40px;
-    left: 600px;
-    transform: rotate(-5deg);
-    z-index: 1;
+.item-1 { transform: rotate(-3deg); }
+.item-2 { transform: rotate(2deg) translateY(12px); }
+.item-3 { transform: rotate(-2deg); }
+@media (max-width: 1250px) and (min-width: 769px) {
+    .work-grid { gap: 3rem 2rem; }
+    .work-item { width: 250px; height: 340px; }
+    /* Taller caption strip so two-line subtitles stay inside the card */
+    .work-card { border-bottom-width: 92px; }
+    .work-card-caption { bottom: -86px; height: 80px; }
 }
 
 /* Pushpins */
