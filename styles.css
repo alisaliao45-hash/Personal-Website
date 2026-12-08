@@ -2198,7 +2198,11 @@ html, html *, html *::before, html *::after {
 }
 
 /* Home: hand grows slightly on hover so it reads as interactive */
-.hand-gibbon { transform-origin: 70% 60%; }
+/* Pivot on the pen nib (see PEN_TIP_* in script.js) so the hover grow and
+   tilt never pull the nib off the end of the line */
+.hand-gibbon { transform-origin: 91% 41%; }
+/* Hidden until script.js has placed it, so it never flashes in the wrong spot */
+.hand-gibbon:not(.is-placed) { visibility: hidden; }
 .hand-gibbon { transition: scale 0.25s ease; }
 .hand-gibbon:hover, .hand-gibbon.is-dragging { scale: 1.05; }
 

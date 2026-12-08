@@ -35,11 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // bottom, so that edge stays a hard cutoff.
     const LAYER_TOP_OFFSET = 600;
 
-    // Where the hand starts by default, as a fraction of the hero's own
-    // box (this used to live in CSS as `top: 28%; left: 18%;` on the hand
-    // itself, back when it was positioned directly within the hero).
-    const INITIAL_LEFT_FRACTION = 0.27;
-    const INITIAL_TOP_FRACTION = 0.29;
+    // Where the pen nib starts: the end of the squiggle drawn into
+    // gibbon.png, as a fraction of that image's width/height. The hand is
+    // placed so its nib lands exactly here, at any window size.
+    const SQUIGGLE_END_X_FRACTION = 0.051;
+    const SQUIGGLE_END_Y_FRACTION = 0.442;
 
     // --- Pen tip calibration ---
     // These are fractions of the image's own width/height (0 to 1),
@@ -107,16 +107,23 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeCanvas();
     window.addEventListener('resize', handleResize);
 
-    // Place the hand at its default spot (relative to the hero), then
-    // remember where that puts it relative to the gibbon.
+    // Place the hand so its pen nib sits on the end of the squiggle in the
+    // gibbon image, then remember where that puts it relative to the gibbon.
     function initHandPosition() {
-        const heroRect = hero.getBoundingClientRect();
+        if (!gibbonImg.complete || !handGibbon.complete) return;
         const layerRect = dragLayer.getBoundingClientRect();
-        const desiredLeft = heroRect.left + heroRect.width * INITIAL_LEFT_FRACTION;
-        const desiredTop = heroRect.top + heroRect.height * INITIAL_TOP_FRACTION;
-        handGibbon.style.left = (desiredLeft - layerRect.left) + 'px';
-        handGibbon.style.top = (desiredTop - layerRect.top) + 'px';
+        const gibbonRect = gibbonImg.getBoundingClientRect();
+        const targetX = (gibbonRect.left - layerRect.left) + gibbonRect.width * SQUIGGLE_END_X_FRACTION;
+        const targetY = (gibbonRect.top - layerRect.top) + gibbonRect.height * SQUIGGLE_END_Y_FRACTION;
+        // The nib's offset from the hand's top-left doesn't depend on where
+        // the hand is, so measure it once at 0,0 and shift by the difference.
+        handGibbon.style.left = '0px';
+        handGibbon.style.top = '0px';
+        const { penX, penY } = getPenPosition();
+        handGibbon.style.left = (targetX - penX) + 'px';
+        handGibbon.style.top = (targetY - penY) + 'px';
         captureHandFraction();
+        handGibbon.classList.add('is-placed');
     }
 
     // Wait for every resource on the page (not just the gibbon image) to
