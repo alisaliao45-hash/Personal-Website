@@ -182,6 +182,7 @@
 
             const startDrag = (clientX, clientY) => {
                 isDragging = true;
+                hand.classList.add('is-dragging');
                 // Use the hand's *logical* left/top (what we actually write
                 // back to in moveDrag) rather than its true rendered
                 // position, so any CSS margin/rotate offset on .me-hand
@@ -216,6 +217,7 @@
 
             const endDrag = () => {
                 isDragging = false;
+                hand.classList.remove('is-dragging');
                 lastPenX = null;
                 lastPenY = null;
                 captureHandFraction();

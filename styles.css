@@ -2206,6 +2206,11 @@ html, html *, html *::before, html *::after {
 .hand-gibbon { transition: scale 0.25s ease; }
 .hand-gibbon:hover, .hand-gibbon.is-dragging { scale: 1.05; }
 
+/* Me page hand: same slight grow on hover as the home page hand. Pivots on
+   the pen nib so the ink still starts at the pen while it's enlarged. */
+.me-hand { transform-origin: 89.6% 40%; transition: scale 0.25s ease; }
+.me-hand:hover, .me-hand.is-dragging { scale: 1.05; }
+
 /* Home: small grey arrow at the bottom of the hero hinting to scroll */
 .scroll-cue {
     position: absolute;
@@ -2224,7 +2229,7 @@ html, html *, html *::before, html *::after {
 }
 @media (prefers-reduced-motion: reduce) {
     .scroll-cue { animation: none; }
-    .hand-gibbon { transition: none; }
+    .hand-gibbon, .me-hand { transition: none; }
 }
 
 html { scroll-behavior: smooth; }
@@ -2368,4 +2373,12 @@ html { scroll-behavior: smooth; }
 .footer-note a { color: #999; }
 @media (max-width: 768px) {
     .footer-note { text-align: center; }
+}
+
+/* "View more" link under the featured work cards */
+.featured-more {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: 3.5rem;
 }
