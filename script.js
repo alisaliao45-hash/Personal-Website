@@ -237,10 +237,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Custom cursor: a ring that follows the pointer and turns blue over links
-// or the draggable hand illustrations (see the .custom-cursor rules in
+// or the draggable hand illustrations and affinity map (see the .custom-cursor rules in
 // styles.css).
 document.addEventListener('DOMContentLoaded', () => {
-    const HOVER_SELECTOR = 'a, button, [role="button"], label, summary, select, video, .hand-gibbon, .me-hand';
+    const HOVER_SELECTOR = 'a, button, [role="button"], label, summary, select, video, .hand-gibbon, .me-hand, .map-viewer';
 
     const cursor = document.createElement('div');
     cursor.className = 'custom-cursor';

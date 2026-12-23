@@ -614,6 +614,20 @@ html, html *, html *::before, html *::after {
     scroll-margin-top: 110px;
 }
 
+/* Reference lists: plain entries, no bullets */
+.source-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.source-list li {
+    margin-left: 0;
+}
+
+.source-list li + li {
+    margin-top: 0.9rem;
+}
+
 .citation-link:target,
 .source-item:target {
     background-color: rgba(115, 135, 183, 0.15);
@@ -1124,6 +1138,343 @@ html, html *, html *::before, html *::after {
     overflow-wrap: break-word;
 }
 
+/* Three-row variant: image/heading/list or heading/list/quote, three across */
+.research-cards-tall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.research-cards-tall .research-card {
+    grid-row: span 3;
+}
+
+/* Findings: five cards, three on top and the last two centred below
+   (a six-track grid where each card spans two tracks) */
+.findings-cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.findings-cards .research-card {
+    grid-column: span 2;
+}
+
+.findings-cards .research-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+@media (max-width: 1200px) {
+    .findings-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .findings-cards .research-card,
+    .findings-cards .research-card:nth-child(4) {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .findings-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.research-card-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.research-card .project-quote {
+    margin: 0;
+    padding: 0 1.25rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+/* Existing-tool cards: title above, white box (image + notes), citation below */
+.tool-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 2rem;
+    margin: 3rem 0 3.5rem;
+}
+
+.tool-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.tool-card-head {
+    margin-bottom: 0.75rem;
+}
+
+.tool-card-title {
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin-bottom: 0;
+}
+
+.tool-card-box {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tool-card:hover .tool-card-box,
+.tool-card:focus-visible .tool-card-box {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.tool-card-box .content-list {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.tool-card-box .content-list li:last-child {
+    margin-bottom: 0;
+}
+
+.tool-card-source {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 0.6rem;
+}
+
+.statement-caps {
+    text-transform: uppercase;
+}
+
+/* Pages with a shorter text measure: text wraps well before the right edge,
+   while cards, tables and images keep the full column width */
+.narrow-text .right-column .project-text,
+.narrow-text .right-column .approach-question,
+.narrow-text .right-column .objective-list,
+.narrow-text .right-column .research-subtitle:not(.research-card .research-subtitle),
+.narrow-text .right-column > div > .content-list,
+.narrow-text .right-column .method-cards {
+    max-width: 760px;
+}
+
+/* Methodology cards: white boxes, numbers in the accent blue */
+.method-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 2.5rem 0 1.5rem;
+}
+
+.method-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.75rem 1.75rem 2rem;
+}
+
+.method-card-title {
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    margin-bottom: 0.75rem;
+}
+
+.method-number {
+    color: #7387B7;
+    font-size: 2.75rem;
+    line-height: 1;
+    margin-right: 0.35rem;
+    vertical-align: -0.15em;
+}
+
+.method-card .project-text {
+    margin-bottom: 0;
+}
+
+.method-icon {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 600px) {
+    .method-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Affinity map: a window onto a zoomed-in map, dragged to explore */
+.map-viewer-wrap {
+    position: relative;
+}
+
+.map-viewer {
+    height: 520px;
+    overflow: auto;
+    background-color: #fff;
+    border-radius: 16px;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+}
+
+.map-viewer::-webkit-scrollbar {
+    display: none;
+}
+
+.map-viewer.is-dragging {
+    user-select: none;
+}
+
+.map-viewer:focus-visible {
+    outline: 2px solid #7387B7;
+    outline-offset: 3px;
+}
+
+.map-viewer-img {
+    display: block;
+    width: 3000px;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+}
+
+.map-viewer-title {
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.map-viewer-zoom {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.map-zoom-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #1a1a1a;
+    cursor: pointer;
+}
+
+.map-zoom-btn + .map-zoom-btn {
+    border-top: 1px solid #e0ded9;
+}
+
+.map-zoom-btn:hover:not(:disabled) {
+    background-color: #f1efeb;
+}
+
+.map-zoom-btn:disabled {
+    color: #c4c2bd;
+    cursor: default;
+}
+
+.map-zoom-btn:focus-visible {
+    outline: 2px solid #7387B7;
+    outline-offset: -2px;
+}
+
+.method-card-link {
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.map-viewer-hint {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: #fff;
+    background-color: rgba(26, 26, 26, 0.7);
+    border-radius: 999px;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.map-viewer-wrap.has-moved .map-viewer-hint {
+    opacity: 0;
+}
+
+/* Numbered big-text headings (Design Goals): number hangs left like the objectives list */
+.numbered-heading {
+    position: relative;
+    padding-left: 2.25rem;
+}
+
+.heading-number {
+    position: absolute;
+    left: 0;
+}
+
+.numbered-heading + .project-text {
+    padding-left: 2.25rem;
+}
+
+/* Research objectives: big text, numbered */
+.objective-list {
+    list-style: decimal;
+    padding-left: 2.25rem;
+    margin: 0;
+}
+
+.objective-list li + li {
+    margin-top: 1.5rem;
+}
+
+/* Big-text headings over body paragraphs (Methodology) */
+.method-heading {
+    margin: 2.5rem 0 0.75rem;
+}
+
+.project-section-title + .method-heading {
+    margin-top: 0;
+}
+
+@media (max-width: 1200px) {
+    .tool-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .tool-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.definition-text {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.what-exists-takeaways {
+    margin-bottom: 2.5rem;
+}
+
 .research-card .analysis-head {
     display: flex;
     flex-direction: column;
@@ -1172,13 +1523,15 @@ html, html *, html *::before, html *::after {
 }
 
 @media (max-width: 1200px) {
-    .research-cards {
+    .research-cards,
+    .research-cards-tall {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    .research-cards {
+    .research-cards,
+    .research-cards-tall {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -2334,6 +2687,22 @@ html { scroll-behavior: smooth; }
     letter-spacing: 0.03rem;
     color: #666;
 }
+.stat-card-source-link {
+    color: #7387B7;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+.stat-card-source-link:hover {
+    color: #4f5f8a;
+}
+/* Cards lift a little on hover; `translate` is separate from the cards' `rotate` tilt */
+.stat-card {
+    transition: translate 0.3s ease, box-shadow 0.3s ease;
+}
+.stat-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
 /* Arrow between cards (points right; turns to point down when stacked) */
 .stat-arrow {
     flex: none;
@@ -2381,4 +2750,106 @@ html { scroll-behavior: smooth; }
     z-index: 1;
     text-align: center;
     margin-top: 3.5rem;
+}
+
+/* Password gate for protected case studies (built by tools/lock_page.mjs).
+   Sits under the sticky nav (z-index 100) so visitors can still leave. */
+.page-locked body {
+    overflow: hidden;
+}
+
+.lock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1.5rem 2rem;
+    background-color: rgba(240, 238, 234, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.lock-dialog {
+    width: 100%;
+    max-width: 480px;
+    padding: 2.25rem 2.25rem 2rem;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.lock-message {
+    font-size: 0.95rem;
+    letter-spacing: 0.04rem;
+    line-height: 1.7;
+    color: #1a1a1a;
+    margin-bottom: 1.25rem;
+}
+
+.lock-field {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.lock-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    letter-spacing: 0.05rem;
+    color: #1a1a1a;
+    background-color: #f4f2ee;
+    border: 1px solid #d6d3cc;
+    border-radius: 8px;
+}
+
+.lock-input:focus {
+    outline: none;
+    border-color: #7387B7;
+    box-shadow: 0 0 0 3px rgba(115, 135, 183, 0.2);
+}
+
+.lock-button {
+    padding: 0.7rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.75rem;
+    letter-spacing: 0.15rem;
+    text-transform: uppercase;
+    color: #fff;
+    background-color: #7387B7;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.lock-button:hover,
+.lock-button:focus-visible {
+    background-color: #5d71a3;
+}
+
+.lock-dialog.is-checking .lock-button {
+    opacity: 0.6;
+}
+
+.lock-error {
+    min-height: 1.2rem;
+    margin: 0.6rem 0 0.4rem;
+    font-size: 0.8rem;
+    color: #b0413e;
+}
+
+.lock-note {
+    font-size: 0.8rem;
+    letter-spacing: 0.03rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+.locked-image-error {
+    padding: 2rem;
+    font-size: 0.85rem;
+    color: #666;
 }

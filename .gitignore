@@ -1,0 +1,4 @@
+# Plain-text sources for password-protected pages (see tools/lock_page.mjs).
+# Never commit these: they hold participant data.
+_private/
+Belidor Case Study Affinity Map.png
