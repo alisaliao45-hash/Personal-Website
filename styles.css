@@ -2752,23 +2752,32 @@ html { scroll-behavior: smooth; }
     margin-top: 3.5rem;
 }
 
-/* Password gate for protected case studies (built by tools/lock_page.mjs).
-   Sits under the sticky nav (z-index 100) so visitors can still leave. */
-.page-locked body {
-    overflow: hidden;
+/* Password-protected affinity map (built by tools/lock_page.mjs): the prompt
+   sits inside the map box, over the blurred thumbnail, until unlocked. */
+.map-viewer-wrap.is-locked .map-viewer {
+    background: #f1efeb url("observational_drawing/observe_draw_thumb.jpg") center / cover no-repeat;
 }
 
-.lock-overlay {
-    position: fixed;
+.map-viewer-wrap.is-locked .map-viewer-img,
+.map-viewer-wrap.is-locked .map-viewer-zoom,
+.map-viewer-wrap.is-locked .map-viewer-hint {
+    display: none;
+}
+
+/* Locked Figma link: hidden until the password is entered */
+a[data-locked-link][hidden] {
+    display: none;
+}
+
+.map-lock {
+    position: absolute;
     inset: 0;
-    z-index: 50;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6rem 1.5rem 2rem;
-    background-color: rgba(240, 238, 234, 0.55);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    padding: 1.5rem;
+    background-color: rgba(240, 238, 234, 0.45);
+    border-radius: 16px;
 }
 
 .lock-dialog {
@@ -2830,7 +2839,7 @@ html { scroll-behavior: smooth; }
     background-color: #5d71a3;
 }
 
-.lock-dialog.is-checking .lock-button {
+.is-checking .lock-button {
     opacity: 0.6;
 }
 
@@ -2848,8 +2857,3 @@ html { scroll-behavior: smooth; }
     color: #666;
 }
 
-.locked-image-error {
-    padding: 2rem;
-    font-size: 0.85rem;
-    color: #666;
-}
